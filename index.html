@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Casimiro com Relógio</title>
+    <style>
+        :root {
+            --cor-corpo: #c0c0c0;
+            --cor-ecra: #8b956d; /* Verde LCD retro */
+            --cor-texto: #222;
+            --cor-botao: #333;
+            --cor-operador: #555;
+            --accent: #d35400;
+        }
+
+        body {
+            background-color: #444;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        /* Estrutura Principal */
+        .calculadora {
+            background-color: var(--cor-corpo);
+            width: 90%;
+            max-width: 350px;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: inset 2px 2px 0px #fff, 10px 10px 20px #000;
+            border: 3px solid #777;
+        }
+
+        /* Relógio Digital */
+        #relogio {
+            text-align: center;
+            font-size: 1rem;
+            color: var(--accent);
+            background: #111;
+            padding: 5px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            border: 2px solid #555;
+            font-weight: bold;
+        }
+
+        .marca {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #444;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Ecrã de Cálculo */
+        #visor {
+            background-color: var(--cor-ecra);
+            color: var(--cor-texto);
+            font-size: 2.2rem;
+            text-align: right;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            border: 4px inset #555;
+            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.5);
+            min-height: 40px;
+        }
+
+        /* Botões */
+        .teclado {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        button {
+            padding: 18px 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+            background-color: var(--cor-botao);
+            color: white;
+            box-shadow: 0 5px #000;
+            transition: all 0.1s;
+        }
+
+        button:active {
+            box-shadow: 0 0px #000;
+            transform: translateY(5px);
+        }
+
+        .btn-clear { background-color: #a93226; }
+        .btn-op { background-color: var(--cor-operador); color: var(--accent); }
+        .btn-igual { background-color: #2e86c1; grid-column: span 2; }
+
+        /* Responsividade */
+        @media (max-width: 360px) {
+            .calculadora { padding: 15px; }
+            button { padding: 15px 5px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculadora">
+    <div id="relogio">00:00:00</div>
+    <div class="marca">
+        <span>CASIMIRO</span>
+        <small style="font-size: 0.6rem;">ELECTRONIC</small>
+    </div>
+    <div id="visor">0</div>
+    
+    <div class="teclado">
+        <button class="btn-clear" onclick="limpar()">C</button>
+        <button class="btn-op" onclick="inserir('/')">÷</button>
+        <button class="btn-op" onclick="inserir('*')">×</button>
+        <button class="btn-op" onclick="apagar()">←</button>
+
+        <button onclick="inserir('7')">7</button>
+        <button onclick="inserir('8')">8</button>
+        <button onclick="inserir('9')">9</button>
+        <button class="btn-op" onclick="inserir('-')">-</button>
+
+        <button onclick="inserir('4')">4</button>
+        <button onclick="inserir('5')">5</button>
+        <button onclick="inserir('6')">6</button>
+        <button class="btn-op" onclick="inserir('+')">+</button>
+
+        <button onclick="inserir('1')">1</button>
+        <button onclick="inserir('2')">2</button>
+        <button onclick="inserir('3')">3</button>
+        <button onclick="inserir('.')">.</button>
+
+        <button onclick="inserir('0')" style="grid-column: span 2;">0</button>
+        <button class="btn-igual" onclick="calcular()">=</button>
+    </div>
+</div>
+
+<script>
+    // Lógica do Relógio
+    function atualizarRelogio() {
+        const agora = new Date();
+        const h = String(agora.getHours()).padStart(2, '0');
+        const m = String(agora.getMinutes()).padStart(2, '0');
+        const s = String(agora.getSeconds()).padStart(2, '0');
+        document.getElementById('relogio').innerText = `${h}:${m}:${s}`;
+    }
+    setInterval(atualizarRelogio, 1000);
+    atualizarRelogio();
+
+    // Lógica da Calculadora
+    const visor = document.getElementById('visor');
+
+    function inserir(v) {
+        if (visor.innerText === '0' && v !== '.') visor.innerText = v;
+        else visor.innerText += v;
+    }
+
+    function limpar() { visor.innerText = '0'; }
+
+    function apagar() {
+        visor.innerText = visor.innerText.slice(0, -1);
+        if (visor.innerText === '') visor.innerText = '0';
+    }
+
+    function calcular() {
+        try {
+            visor.innerText = eval(visor.innerText);
+        } catch {
+            visor.innerText = "ERRO";
+            setTimeout(limpar, 1000);
+        }
+    }
+</script>
+
+</body>
+</html>
